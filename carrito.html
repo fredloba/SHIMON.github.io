@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<nav class="navbar">
+    <h1>SHIMON</h1>
+    <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#contacto">Contacto</a>
+        <a href="#" class="cart-icon" title="Carrito">🛒</a>
+        <a href="cuenta.html">Cuenta</a> <!-- Nuevo botón -->
+    </div>
+</nav>
+
+<main class="carrito-container">
+    <h2>Tu Carrito</h2>
+    <div class="carrito-contenido"></div>
+    <div class="carrito-total"><strong>Total:</strong> $0.00 MXN</div>
+    <button class="btn-add-to-cart">Finalizar compra</button>
+</main>
+
+<script src="carrito.js"></script>
+<script>
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const lista = document.getElementById('lista-carrito');
+    const total = document.getElementById('total');
+
+    let suma = 0;
+
+    carrito.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = `${item.nombre} - $${item.precio} MXN`;
+    lista.appendChild(li);
+    suma += item.precio;
+    });
+
+    total.textContent = `Total: $${suma.toFixed(2)} MXN`;
+
+    document.querySelector('.btn-add-to-cart').addEventListener('click', () => {
+    alert('¡Gracias por tu compra!');
+    localStorage.removeItem('carrito');
+    location.reload();
+    });
+</script>
+
+<script>
+    function agregarAlCarrito(nombre, precio) {
+    const producto = { nombre, precio };
+
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    carrito.push(producto);
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+
+    alert(`${nombre} fue agregado al carrito.`);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Iniciar Sesión - SHIMON</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <nav class="navbar">
+    <h1>SHIMON</h1>
+    <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#contacto">Contacto</a>
+        <a href="sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="cuenta.html">Cuenta</a>
+    </div>
+    </nav>
+
+    <main class="formulario">
+    <h2>Iniciar Sesión</h2>
+    <form id="loginForm">
+        <input type="text" id="loginUser" placeholder="Nombre de usuario" required />
+        <input type="password" id="loginPass" placeholder="Contraseña" required />
+        <button type="submit">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </main>
+
+    <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const user = document.getElementById("loginUser").value;
+        const pass = document.getElementById("loginPass").value;
+
+        const storedUser = localStorage.getItem("usuarioRegistrado");
+        const storedPass = localStorage.getItem("passRegistrada");
+
+        if (user === storedUser && pass === storedPass) {
+        localStorage.setItem("usuario", user);
+        window.location.href = "cuenta.html";
+        } else {
+        alert("Usuario o contraseña incorrectos.");
+        }
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHIMON | Productos Personalizados</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h1><a href="index.html" style="text-decoration: none; color: inherit;">SHIMON</a></h1>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="sobre-nosotros.html">Sobre Nosotros</a>
+            <a href="#contacto">Contacto</a>
+            <a href="carrito.html" class="cart-icon" title="Carrito">🛒</a>
+            <a href="cuenta.html">Cuenta</a> <!-- Nuevo botón -->
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-gradient" id="inicio">
+        <h2 class="hero-title">¡Envíos rápidos y seguros!</h2>
+        <p>Compra con confianza. Sin tarifas ocultas.</p>
+        <button class="hero-button">Comprar ahora</button>
+    </section>
+
+    <!-- Carrusel de categorías -->
+    <section class="categorias">
+        <h2>Explora nuestros programas</h2>
+        <div class="categoria-contenedor">
+            <a href="programa-escuela.html" class="categoria-btn">Escuela</a>
+            <a href="programa-oficina.html" class="categoria-btn">Trabajo</a>
+            <a href="programa-edicion.html" class="categoria-btn">Edición</a>
+            <a href="programa-diseno.html" class="categoria-btn">Diseño</a>
+            <a href="programa-utilidades.html" class="categoria-btn">Utilidades</a>
+        </div>
+    </section>
+
+    <!-- Tarjeta de producto -->
+    <main id="productos">
+        <div class="product-card">
+            <img src="img/itadori.jpg" alt="Producto" class="product-image" />
+            <h3 class="product-title">Cooming Soon</h3>
+            <p class="product-description">Nuestro producto aún sigue en proceso, por favor perdone la espera.</p>
+            <button class="btn-add-to-cart">Agregar al carrito</button>
+        </div>
+    </main>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <h2>Contacto</h2>
+        <p>¿Tienes dudas? Escríbenos a <strong>contacto@shimon.com</strong></p>
+        <p>o llámanos al <strong>55-xxx12345</strong></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 SHIMON. Todos los derechos reservados.
+    </footer>
+
+    <!-- Script para animar hero -->
+    <script>
+        const hero = document.querySelector('.hero-gradient');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                hero.classList.add('scrolled');
+            } else {
+                hero.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>

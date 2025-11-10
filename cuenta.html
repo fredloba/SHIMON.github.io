@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tu cuenta - SHIMON</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+    <h1>SHIMON</h1>
+    <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#contacto">Contacto</a>
+        <a href="sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="cuenta.html">Cuenta</a>
+    </div>
+    </nav>
+
+    <main style="padding: 6rem 2rem; text-align: center;">
+    <h2>Mi cuenta</h2>
+    <div id="cuenta-info"></div>
+    </main>
+
+    <script>
+    // Simulación de sesión usando localStorage
+    const cuentaDiv = document.getElementById("cuenta-info");
+    const usuario = localStorage.getItem("usuario");
+
+    if (usuario) {
+        cuentaDiv.innerHTML = `
+        <p>Hola, <strong>${usuario}</strong> 👋</p>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+        `;
+    } else {
+        cuentaDiv.innerHTML = `
+        <p>No has iniciado sesión.</p>
+        <a href="login.html"><button>Iniciar sesión</button></a>
+        <a href="registro.html"><button>Registrarse</button></a>
+        `;
+    }
+
+    function cerrarSesion() {
+        localStorage.removeItem("usuario");
+        location.reload();
+    }
+    </script>
+
+</body>
+</html>
